@@ -1,0 +1,55 @@
+<?php
+
+  // === Exemplo 0. FUNÇÃO GERAR HASHEs ===
+  function gerarHash()
+  {
+    $key = "admin";
+
+    $createHash = password_hash($key, PASSWORD_DEFAULT);  // utilizando o bcrypt para php. padrão
+    echo "Seu hash: $createHash <br><br>";
+
+    return $createHash;  // RETORNA o hash para ser chamado, usado em outras funções.
+  }
+
+
+
+  // === Exemplo 1. FUNÇÃO COMPARAÇÃO SIMPLES ===
+  function compareSimple($hash)
+  {
+    $word = "admin"; // Declarando uma variável para realizar a comparação.
+
+    // realizando comparação com a variavel.
+    if (password_verify($word, $hash))
+    {
+      echo "<br> 1 - Exemplo, comparação com sucesso <br> $hash <br><br><br>";
+    } else {
+      echo "<br> Não encontrado, variável não bate com hash! <br>";
+    }
+  }
+  // variável recebe a função de retorno.
+  $receiveHash = gerarHash();
+  compareSimple($receiveHash);  // passando o argumento para função.
+
+
+
+  // === Exemplo 2. FUNÇÃO COM ARRAY === 
+  function compare_withArray($hash)
+  {
+    $wordlist = ["abcdef", "02040608", "@!ca290F", "Melões", "admin", "APAIXONADO"];    // Lista a ser usada, vamos percorrer 1 por 1 ate encotrar.
+    // Utilizando o foreach.
+    foreach ($wordlist as $word)
+    {
+      if (password_verify($word, $hash))
+      {
+        echo "<br> 2 - Exemplo, verificação com sucesso seu Hash contém na lista <br> $hash <br><br><br>";
+      } else {
+        echo "<br> percorrendo lista, não é igual. <br>";
+      }
+    }
+  }
+  // variável recebe a função de retorno.
+  $receiveHash2 = gerarHash();
+  compare_withArray($receiveHash2);  // passando o argumento para função.
+
+?>
+
